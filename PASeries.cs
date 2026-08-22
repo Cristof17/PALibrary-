@@ -8,6 +8,7 @@ using System.Dynamic;
 using System.Diagnostics.CodeAnalysis;
 namespace PA
 {
+    [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PASeries
     {
         public readonly PACount M
@@ -77,16 +78,6 @@ namespace PA
 
         public static unsafe bool operator ==(PASeries one, PASeries other) => (one._m == other._m) && ((*one._adj) == (*other._adj));
         public static unsafe bool operator !=(PASeries one, PASeries other) => (one._m != other._m) || ((*one._adj) != (*other._adj));
-
-        public override bool Equals(object obj)
-        {
-            return base.Equals(obj);
-        }
-
-        public override int GetHashCode()
-        {
-            return base.GetHashCode();
-        }
     }
 }
 // }

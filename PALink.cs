@@ -4,6 +4,8 @@ using PA;
 
 namespace PA
 {
+
+	[StructLayout(LayoutKind.Sequential)]
 	public readonly partial struct PALink
 	{
 		public readonly PAPair Pair
@@ -29,15 +31,5 @@ namespace PA
 
 		public static bool operator ==(PALink one, PALink other) => one._p == other._p;
 		public static bool operator !=(PALink one, PALink other) => one._p != other._p;
-
-        public override bool Equals(object obj)
-        {
-            return base.Equals(obj);
-        }
-
-        public override int GetHashCode()
-        {
-            return base.GetHashCode();
-        }
 	}
 }

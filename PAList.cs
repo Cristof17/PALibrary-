@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using PA;
 namespace PA
 {
+    [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAList
     {
         public readonly PACount N
@@ -50,15 +51,5 @@ namespace PA
 
         public static bool operator==(PAList one, PAList other) => (one._n == other._n) && (one._adj == other._adj);
         public static bool operator!=(PAList one, PAList other) => (one._n != other._n) || (one._adj != other._adj);
-
-        public override bool Equals(object obj)
-        {
-            return base.Equals(obj);
-        }
-
-        public override int GetHashCode()
-        {
-            return base.GetHashCode();
-        }
     }
 }

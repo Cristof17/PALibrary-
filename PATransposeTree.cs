@@ -1,8 +1,9 @@
 using System.Runtime.InteropServices;
-using PA;
+ using PA;
 
 namespace PA
 {
+	[StructLayout(LayoutKind.Sequential)]
 	public readonly partial struct PATransposeTree
 	{
 		public readonly PATree Adj_trans

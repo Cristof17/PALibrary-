@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 
 namespace PA
 {
+    [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAElement
     {
         public readonly PAData Index
@@ -67,15 +68,5 @@ namespace PA
 
         public static unsafe bool operator==(PAElement one, PAElement other) => (one._index == other._index) && ((*one._next) == (*other._next)) && (one._status == other._status);
         public static unsafe bool operator!=(PAElement one, PAElement other) => (one._index != other._index) || ((*one._next) != (*other._next)) || (one._status != other._status);
-
-        public override bool Equals(object obj)
-        {
-            return base.Equals(obj);
-        }
-
-        public override int GetHashCode()
-        {
-            return base.GetHashCode();
-        }
     }
 }
