@@ -30,5 +30,15 @@ namespace PA
         public static bool operator <(PANumber a, PANumber b) => a._value < b._value;
         public static bool operator >(PANumber a, PANumber b) => a._value > b._value;
         public static implicit operator int(PANumber a) => (int)a._value;
+
+        public override bool Equals([NotNullWhen(true)] object obj)
+        {
+            return base.Equals(obj);
+        }
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
     }
 }
