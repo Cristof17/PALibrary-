@@ -36,5 +36,15 @@ namespace PA
         public static implicit operator int(PACount count) => (int)count._value;
         public static bool operator ==(PACount from, PACount to) => from._value == to._value;
         public static bool operator !=(PACount from, PACount to) => from._value != to._value;
+
+        public override bool Equals(object obj)
+        {
+            return base.Equals(obj);
+        }
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
     }
 }

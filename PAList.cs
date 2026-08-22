@@ -51,7 +51,7 @@ namespace PA
         public static bool operator==(PAList one, PAList other) => (one._n == other._n) && (one._adj == other._adj);
         public static bool operator!=(PAList one, PAList other) => (one._n != other._n) || (one._adj != other._adj);
 
-        public override bool Equals([NotNullWhen(true)] object obj)
+        public override bool Equals(object obj)
         {
             return base.Equals(obj);
         }

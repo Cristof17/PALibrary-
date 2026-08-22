@@ -33,7 +33,7 @@ namespace PA
         public static bool operator ==(PAData one, PAData other) => one._resource == other._resource;
         public static bool operator != (PAData one, PAData other) => one._resource != other._resource;
 
-        public override bool Equals([NotNullWhen(true)] object obj)
+        public override bool Equals(object obj)
         {
             return base.Equals(obj);
         }

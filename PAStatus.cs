@@ -39,7 +39,7 @@ namespace PA
         public static bool operator==(PAStatus one, PAStatus other) => one._visited == other._visited;
         public static bool operator!=(PAStatus one, PAStatus other) => one._visited != other._visited;
 
-        public override bool Equals([NotNullWhen(true)] object obj)
+        public override bool Equals(object obj)
         {
             return base.Equals(obj);
         }
