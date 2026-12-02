@@ -79,7 +79,14 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PASeries PASeriesPerformConstruct();
         [LibraryImport("pa")]
+        public static partial PAElement PASeriesGetWithNumber(PANumber element);
+
+        [LibraryImport("pa")]
+        public static partial PAElement PASeriesGetWithData(PAData data);
+
+        [LibraryImport("pa")]
         public static unsafe partial PASeries PASeriesPerformInit(PASeries series, PACount m, PAElement* adj);
+
         [LibraryImport("pa")]
         public static partial PASeries PASeriesPerformCopy(PASeries from, PASeries to);
         [LibraryImport("pa")]
