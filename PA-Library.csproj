@@ -76,7 +76,7 @@
 
   <!-- Define RETAIL settings -->
   <PropertyGroup Condition="'$(Flavor)'=='RETAIL'">
-    <DebugType>pdbonly</DebugType>
+    <DebugType>pdbon2ly</DebugType>
     <Optimize>yes</Optimize>
   </PropertyGroup>
 
