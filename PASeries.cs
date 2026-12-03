@@ -19,32 +19,32 @@ namespace PA
         //     // } 
         // }
 
-        public unsafe UIntPtr this[PAElement node]
+        public UIntPtr this[PAElement node]
         {
             get
             {
-                UIntPtr start = _adj;
-                PANumber number;
-                number = PANumber.PANumberPerformConstruct();
-                number = PANumber.PANumberPerformInit(number, 1);
-                PACount count;
-                count = PACount.PACountPerformConstruct();
-                count = PACount.PACountPerformInit(count, number);
-                void* auxPtr;
-                PAElement* elementPtr;
-                PAElement element;
-                while (count < _m)
-                {
-                    start = _adj;
-                    start += (uint)Marshal.SizeOf<PAElement>();
-                    auxPtr = start.ToPointer();
-                    elementPtr = (PAElement*)auxPtr;
-                    element = *elementPtr;
-                    if (node == element)
-                    {
-                        return _adj;
-                    }
-                }
+                // UIntPtr start = _adj;
+                // PANumber number;
+                // number = PANumber.PANumberPerformConstruct();
+                // number = PANumber.PANumberPerformInit(number, 1);
+                // PACount count;
+                // count = PACount.PACountPerformConstruct();
+                // count = PACount.PACountPerformInit(count, number);
+                // void* auxPtr;
+                // PAElement* elementPtr;
+                // PAElement element;
+                // while (count < _m)
+                // {
+                //     start = _adj;
+                //     start += (uint)Marshal.SizeOf<PAElement>();
+                //     auxPtr = start.ToPointer();
+                //     elementPtr = (PAElement*)auxPtr;
+                //     element = *elementPtr;
+                //     if (node == element)
+                //     {
+                //         return _adj;
+                //     }
+                // }
                 return UIntPtr.Zero;
                 // int iteration = 1;
                 // PAElement* curr;
