@@ -6,8 +6,9 @@ namespace PA
 {
     public readonly partial struct PAElement
     {
-        readonly PAData Index { get { return _index; } }
+        readonly PAData Data { get { return _data; } }
         readonly PAStatus Status { get { return _status; } }
+        readonly PANumber Index { get { return _index; } }
 
         // public unsafe PAElement this[PAElement node]
         // {
@@ -18,9 +19,11 @@ namespace PA
         //     }
         // }
 
-        internal readonly PAData _index;
+        internal readonly PAData _data;
 
         internal readonly PAStatus _status;
+
+        internal readonly PANumber _index;
 
         // internal readonly unsafe PAElement* _next;
 
@@ -29,7 +32,7 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PAElement PAElementPerformConstruct();
         [LibraryImport("pa")]
-        public static partial PAElement PAElementPerformInit(PAElement element, PAData data, PAStatus status);
+        public static partial PAElement PAElementPerformInit(PAElement element, PAData data, PAStatus status, PANumber index);
         [LibraryImport("pa")]
         public static partial PAElement PAElementPerformCopy(PAElement from, PAElement to);
         [LibraryImport("pa")]
