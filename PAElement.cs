@@ -1,4 +1,5 @@
 // using System.Linq.Expressions;
+using System;
 using System.Runtime.InteropServices;
 // using PA;
 
@@ -39,6 +40,10 @@ namespace PA
         public static partial PAElement PAElementPerformRuin(PAElement pa);
         [LibraryImport("pa")]
         public static partial PAElement PAElementPerformDelete(PAElement pa);
+
+        [LibraryImport("pa")]
+        public static partial PAElement PAElementGetWithAddress(UIntPtr address);
+        
         [LibraryImport("pa")]
         public static partial int PAElementIsVisited(PAElement element);
         [LibraryImport("pa")]
