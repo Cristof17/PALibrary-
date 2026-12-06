@@ -11,9 +11,11 @@ namespace PA
     [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAElement
     {
-        public readonly PAData Index => _index
+        public readonly PAData Data => _data;
 
         public readonly PAStatus Status => _status
+
+        public readonly PANumber Index => _index;
 
         // public readonly unsafe PAElement Next => _next;
 
@@ -26,9 +28,11 @@ namespace PA
         //     }
         // }
 
-        internal readonly PAData _index;
+        internal readonly PAData _data;
 
         internal readonly PAStatus _status;
+
+        internal readonly PANumber _index;
 
         // internal readonly unsafe PAElement* _next;
 
