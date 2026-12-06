@@ -5,13 +5,7 @@ namespace PA
 {
 	public readonly partial struct PANormalTree
 	{
-		public readonly PATree Adj
-        {
-			get
-            {
-				return _adj;
-            }
-        }
+		public readonly PATree Adj => _adj;
 
 		public PAElement this[PAElement node]
         {

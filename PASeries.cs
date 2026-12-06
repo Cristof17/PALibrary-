@@ -11,13 +11,7 @@ namespace PA
     [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PASeries
     {
-        public readonly PACount M
-        {
-            get
-            {
-                return _m;
-            }
-        }
+        public readonly PACount M => _m;
 
         // public readonly unsafe PAElement* Adj;
         // {

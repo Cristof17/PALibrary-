@@ -6,13 +6,7 @@ namespace PA
 	[StructLayout(LayoutKind.Sequential)]
 	public readonly partial struct PATransposeTree
 	{
-		public readonly PATree Adj_trans
-        {
-        	get
-            {
-                return  _adj_trans;
-            }   
-        }
+		public readonly PATree Adj_trans => _adj_trans;
 
 		public PAElement this[PAElement node]
         {

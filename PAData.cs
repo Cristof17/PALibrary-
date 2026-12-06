@@ -10,13 +10,7 @@ namespace PA
     [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAData
     {
-        public readonly PAResource Resource
-        {
-            get
-            {
-                return  _resource;
-            }
-        }
+        public readonly PAResource Resource => _resource;
         
         internal readonly PAResource _resource;
 

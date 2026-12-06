@@ -8,21 +8,9 @@ namespace PA
     [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAList
     {
-        public readonly PACount N
-        {
-            get
-            {
-                return _n;
-            }
-        } 
+        public readonly PACount N => _n;
 
-        public readonly PASeries Adj
-        {
-            get
-            {
-                return _adj; 
-            }
-        }
+        public readonly PASeries Adj => _adj;
 
         public PAElement this[PAElement node]
         {

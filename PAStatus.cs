@@ -7,13 +7,7 @@ namespace PA
     [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAStatus
     {
-        public readonly int Visited
-        {
-            get
-            {
-                return _visited;   
-            }
-        }
+        public readonly int Visited => _visited;
 
         internal readonly int _visited;
 
@@ -39,15 +33,5 @@ namespace PA
 
         public static bool operator==(PAStatus one, PAStatus other) => one._visited == other._visited;
         public static bool operator!=(PAStatus one, PAStatus other) => one._visited != other._visited;
-
-        public override bool Equals(object obj)
-        {
-            return base.Equals(obj);
-        }
-
-        public override int GetHashCode()
-        {
-            return base.GetHashCode();
-        }
     }
 }
