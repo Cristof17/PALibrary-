@@ -13,13 +13,7 @@ namespace PA
     {
         public readonly PACount M => _m;
 
-        // public readonly unsafe PAElement* Adj;
-        // {
-        //     // get
-        //     // {
-        //     //     return ref _adj;  
-        //     // } 
-        // }
+        public readonly unsafe PAElement* Adj => _adj;
 
         public unsafe PAElement this[PAElement node]
         {
