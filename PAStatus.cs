@@ -13,23 +13,23 @@ namespace PA
 
         [LibraryImport("pa")]
         internal static partial 
-        PAStatus PAStatusPerformConstruct();
+        PAStatus PAAllocateStatus();
 
         [LibraryImport("pa")]
         internal static partial 
-        PAStatus PAStatusPerformInit(PAStatus status, int visited);
+        PAStatus PAInitialiseStatus(PAStatus status, int visited);
 
         [LibraryImport("pa")]
         internal static partial 
-        PAStatus PAStatusPerformCopy(PAStatus from, PAStatus to);
+        PAStatus PACopyStatus(PAStatus from, PAStatus to);
 
         [LibraryImport("pa")]
         internal static partial 
-        PAStatus PAStatusPerformRuin(PAStatus pa);
+        PAStatus PARuinStatus(PAStatus pa);
 
         [LibraryImport("pa")]
         internal static partial 
-        PAStatus PAStatusPerformDelete(PAStatus pa);
+        PAStatus PADeleteStatus(PAStatus pa);
 
         public static bool operator==(PAStatus one, PAStatus other) => one._visited == other._visited;
         public static bool operator!=(PAStatus one, PAStatus other) => one._visited != other._visited;

@@ -36,14 +36,14 @@ namespace PA
 		internal readonly PAElement _sursa;
 
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformConstruct();
+		internal static partial PATree PAAllocateTree();
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformInit(PATree tree, PACount n, PACount m, PAList list, PAElement element);
+		internal static partial PATree PAInitialiseTree(PATree tree, PACount n, PACount m, PAList list, PAElement element);
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformCopy(PATree from, PATree to);
+		internal static partial PATree PACopyTree(PATree from, PATree to);
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformRuin(PATree pa);
+		internal static partial PATree PARuinTree(PATree pa);
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformDelete(PATree pa);
+		internal static partial PATree PADeleteTree(PATree pa);
 	}
 }

@@ -25,17 +25,17 @@ namespace PA
         internal readonly PASeries _adj;
 
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformConstruct();
+        public static partial PAList PAAllocateList();
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformInit(PAList list, PACount n, PASeries adj);
+        public static partial PAList PAInitialiseList(PAList list, PACount n, PASeries adj);
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformCopy(PAList from, PAList to);
+        public static partial PAList PACopyList(PAList from, PAList to);
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformRuin(PAList PA);
+        public static partial PAList PARuinList(PAList PA);
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformDelete(PAList PA);
+        public static partial PAList PADeleteList(PAList PA);
         [LibraryImport("pa")]
-        public static partial void PAListPerformPrint(PAList List);
+        public static partial void PAPrintList(PAList List);
 
         public static bool operator==(PAList one, PAList other) => (one._n == other._n) && (one._adj == other._adj);
         public static bool operator!=(PAList one, PAList other) => (one._n != other._n) || (one._adj != other._adj);

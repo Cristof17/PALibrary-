@@ -11,15 +11,15 @@ namespace PA
         internal readonly int _value;
 
         [LibraryImport("pa")]
-        public static partial PANumber PANumberPerformConstruct();
+        public static partial PANumber PAAllocateNumber();
         [LibraryImport("pa")]
-        public static partial PANumber PANumberPerformInit(PANumber Number, int Value);
+        public static partial PANumber PAInitialiseNumber(PANumber Number, int Value);
         [LibraryImport("pa")]
-        public static partial PANumber PANumberPerformCopy(PANumber from, PANumber to);
+        public static partial PANumber PACopyNumber(PANumber from, PANumber to);
         [LibraryImport("pa")]
-        public static partial PANumber PANumberPerformRuin(PANumber pa);
+        public static partial PANumber PARuinNumber(PANumber pa);
         [LibraryImport("pa")]
-        public static partial PANumber PANumberPerformDelete(PANumber pa);
+        public static partial PANumber PADeleteNumber(PANumber pa);
 
         public static bool operator <(PANumber a, PANumber b) => a._value < b._value;
         public static bool operator >(PANumber a, PANumber b) => a._value > b._value;

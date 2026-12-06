@@ -29,16 +29,16 @@ namespace PA
         internal readonly PAElement _sursa;
 
         [LibraryImport("pa")]
-        public static partial PAInput PAInputPerformConstruct();
+        public static partial PAInput PAAllocateInput();
         [LibraryImport("pa")]
         // static extern Input InputPerformInit(PAInput imPACount Count, PACount Count2, PAElement Element);
-        public static partial PAInput PAInputPerformInit(PAInput input, PACount count, PAElement element);
+        public static partial PAInput PAInitialiseInput(PAInput input, PACount count, PAElement element);
         [LibraryImport("pa")]
-        public static partial PAInput PAInputPerformCopy(PAInput from, PAInput to);
+        public static partial PAInput PACopyInput(PAInput from, PAInput to);
         [LibraryImport("pa")]
-        public static partial void PAInputRuin(PAInput pa);
+        public static partial void PARuinInput(PAInput pa);
         [LibraryImport("pa")]
-        public static partial PAInput PAInputPerformDelete(PAInput pa);
+        public static partial PAInput PADeleteInput(PAInput pa);
 
         public static bool operator ==(PAInput from, PAInput to) => (from._n == to._n) && (from._m == to._m) && (from._adj == to._adj) && (from._sursa == to._sursa);
         public static bool operator !=(PAInput from, PAInput to) => (from._n != to._n) || (from._m != to._m) || (from._adj != to._adj) || (from._sursa != to._sursa);

@@ -14,15 +14,15 @@ namespace PA
         internal readonly PANumber _value;
 
         [LibraryImport("pa")]
-        public static partial PAResource PAResourcePerformConstruct();
+        public static partial PAResource PAAllocateResource();
         [LibraryImport("pa")]
-        public static partial PAResource PAResourcePerformInit(PAResource resource, PANumber number);
+        public static partial PAResource PAInitialiseResource(PAResource resource, PANumber number);
         [LibraryImport("pa")]
-        public static partial PAResource PAResourcePerformCopy(PAResource from, PAResource to);
+        public static partial PAResource PACopyResource(PAResource from, PAResource to);
         [LibraryImport("pa")]
-        public static partial int PAResourcePerformRuin(PAResource pa);
+        public static partial int PARuinResource(PAResource pa);
         [LibraryImport("pa")]
-        internal static partial int PAResourcePerformDelete(PAResource pa);
+        internal static partial int PADeleteResource(PAResource pa);
 
         public static bool operator ==(PAResource one, PAResource other) => one._value == other._value;
         public static bool operator !=(PAResource one, PAResource other) => one._value != other._value;

@@ -16,15 +16,15 @@ namespace PA
         internal readonly PANumber _value;
 
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformConstruct();
+        public static partial PACount PAAllocateCount();
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformInit(PACount count, PANumber number);
+        public static partial PACount PAInitialiseCount(PACount count, PANumber number);
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformCopy(PACount from, PACount to);
+        public static partial PACount PACopyCount(PACount from, PACount to);
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformRuin(PACount pa);
+        public static partial PACount PARuinCount(PACount pa);
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformDelete(PACount pa);
+        public static partial PACount PADeleteCount(PACount pa);
 
         public static bool operator <(PACount a, PACount b) => a._value < b._value;
         public static bool operator >(PACount a, PACount b) => a._value > b._value;

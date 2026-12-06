@@ -52,17 +52,17 @@ namespace PA
         internal unsafe readonly PAElement* _adj;
 
         [LibraryImport("pa")]
-        public static partial PASeries PASeriesPerformConstruct();
+        public static partial PASeries PAAllocateSeries();
         [LibraryImport("pa")]
-        public static unsafe partial PASeries PASeriesPerformInit(PASeries series, PACount m, PAElement* adj);
+        public static unsafe partial PASeries PAInitialiseSeries(PASeries series, PACount m, PAElement* adj);
         [LibraryImport("pa")]
-        public static partial PASeries PASeriesPerformCopy(PASeries from, PASeries to);
+        public static partial PASeries PACopySeriesPASeries from, PASeries to);
         [LibraryImport("pa")]
-        public static partial void PASeriesPerformPrint(PASeries series);
+        public static partial void PAPrintSeries(PASeries series);
         [LibraryImport("pa")]
-        public static partial PASeries PASeriesPerformRuin(PASeries pa);
+        public static partial PASeries PARuinSeries(PASeries pa);
         [LibraryImport("pa")]
-        public static partial PASeries PASeriesPerformDelete(PASeries pa);
+        public static partial PASeries PADeleteSeries(PASeries pa);
 
         public static unsafe bool operator ==(PASeries one, PASeries other) => (one._m == other._m) && ((*one._adj) == (*other._adj));
         public static unsafe bool operator !=(PASeries one, PASeries other) => (one._m != other._m) || ((*one._adj) != (*other._adj));

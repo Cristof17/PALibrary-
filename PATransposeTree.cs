@@ -19,14 +19,14 @@ namespace PA
 		internal readonly PATree _adj_trans;
 
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformConstruct();
+		internal static partial PATransposeTree PAAllocateTransposeTree();
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformInit(PATransposeTree transposeTree, PATree tree);
+		internal static partial PATransposeTree PAInitialiseTransposeTree(PATransposeTree transposeTree, PATree tree);
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformCopy(PATransposeTree from, PATransposeTree to);
+		internal static partial PATransposeTree PACopyTransposeTree(PATransposeTree from, PATransposeTree to);
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformRuin(PATransposeTree pa);
+		internal static partial PATransposeTree PARuinTransposeTree(PATransposeTree pa);
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformDelete(PATransposeTree pa);
+		internal static partial PATransposeTree PADeleteTransposeTree(PATransposeTree pa);
 	}
 }

@@ -20,15 +20,15 @@ namespace PA
         internal readonly PAElement _neigh;
 
         [LibraryImport("pa")]
-        public static partial PAPair PAPairPerformCopy(PAPair from, PAPair to);
+        public static partial PAPair PACopyPair(PAPair from, PAPair to);
         [LibraryImport("pa")]
-        public static partial PAPair PAPairConstruct();
+        public static partial PAPair PAAllocatePair();
         [LibraryImport("pa")]
-        public static partial PAPair PAPairInit(PAPair pair, PAElement node, PAElement neigh);
+        public static partial PAPair PAInitialisePair(PAPair pair, PAElement node, PAElement neigh);
         [LibraryImport("pa")]
-        public static partial int PAPairRuin(PAPair pa);
+        public static partial int PARuinPair(PAPair pa);
         [LibraryImport("pa")]
-        public static partial int PAPairDelete(PAElement pa);
+        public static partial int PADeletePair(PAElement pa);
 
         public static bool operator ==(PAPair one, PAPair other) => (one._node == other._node) && (one._neigh == other._neigh);
         public static bool operator !=(PAPair one, PAPair other) => (one._node != other._node) || (one._neigh != other._neigh);

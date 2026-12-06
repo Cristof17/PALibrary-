@@ -18,14 +18,14 @@ namespace PA
 		internal readonly PATree _adj;
 
 		[LibraryImport("pa")]
-		public static partial PANormalTree PANormalTreePerformConstruct();
+		public static partial PANormalTree PAAllocateNormalTree();
 		[LibraryImport("pa")]
-		public static partial PANormalTree PANormalTreePerformInit(PANormalTree normalTree, PATree tree);
+		public static partial PANormalTree PAInitialiseNormalTree(PANormalTree normalTree, PATree tree);
 		[LibraryImport("pa")]
-		public static partial PANormalTree PANormalTreePerformCopy(PANormalTree from, PANormalTree to);
+		public static partial PANormalTree PACopyNormalTree(PANormalTree from, PANormalTree to);
 		[LibraryImport("pa")]
-		public static partial PANormalTree PANormalTreePerformRuin(PANormalTree pa);
+		public static partial PANormalTree PARuinNormalTree(PANormalTree pa);
 		[LibraryImport("pa")]
-		public static partial PANormalTree PANormalTreePerformDelete(PANormalTree pa);
+		public static partial PANormalTree PADeleteNormalTree(PANormalTree pa);
 	}
 }
