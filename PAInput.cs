@@ -35,18 +35,7 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PAInput PADeleteInput(PAInput pa);
 
-<<<<<<< HEAD
-        [LibraryImport("pa")]
-        public static partial int PAInputOperatorEqual(PAInput one, PAInput other);
-
-        [LibraryImport("pa")]
-        public static partial int PAInputOperatorNotEqual(PAInput one, PAInput other);
-
-        public static bool operator ==(PAInput from, PAInput to) => (PAInputOperatorEqual(from, to) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator !=(PAInput from, PAInput to) => (PAInputOperatorNotEqual(from, to) == PA.PARESULT_SUCCESS) ? true : false;
-=======
         public static bool operator ==(PAInput from, PAInput to) => (from._n == to._n) && (from._m == to._m) && (from._adj == to._adj) && (from._sursa == to._sursa);
         public static bool operator !=(PAInput from, PAInput to) => (from._n != to._n) || (from._m != to._m) || (from._adj != to._adj) || (from._sursa != to._sursa);
->>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
     }
 }

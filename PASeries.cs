@@ -6,15 +6,7 @@ namespace PA
     [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PASeries
     {
-<<<<<<< HEAD
-
-        internal readonly PACount _m;
-        internal readonly UIntPtr _adj;
-        readonly PACount M => _m;
-        readonly UIntPtr Adj => _adj;
-=======
         public readonly PACount M => _m;
->>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
 
         public readonly unsafe PAElement* Adj => _adj;
 

@@ -26,11 +26,6 @@ namespace PA
 		[LibraryImport("pa")]
 		public static partial PANormalTree PARuinNormalTree(PANormalTree pa);
 		[LibraryImport("pa")]
-<<<<<<< HEAD
-		public static partial PANormalTree PANormalTreePerformDelete(PANormalTree pa);
-
-=======
 		public static partial PANormalTree PADeleteNormalTree(PANormalTree pa);
->>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
 	}
 }

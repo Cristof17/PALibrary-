@@ -20,19 +20,8 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PANumber PARuinNumber(PANumber pa);
         [LibraryImport("pa")]
-<<<<<<< HEAD
-        public static partial PANumber PANumberPerformDelete(PANumber pa);
-        [LibraryImport("pa")]
-        public static partial int PANumberOperatorEqual(PANumber one, PANumber other);
-        [LibraryImport("pa")]
-        public static partial int PANumberOperatorNotEqual(PANumber one, PANumber other);
-        [LibraryImport("pa")]
-        public static partial int PANumberOperatorLess(PANumber one, PANumber other);
-        [LibraryImport("pa")]
-        public static partial int PANumberOperatorGreater(PANumber one, PANumber other);
-=======
+
         public static partial PANumber PADeleteNumber(PANumber pa);
->>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
 
         public static bool operator ==(PANumber one, PANumber other) => (PANumberOperatorEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
         public static bool operator !=(PANumber one, PANumber other) => (PANumberOperatorNotEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;

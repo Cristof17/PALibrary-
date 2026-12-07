@@ -29,15 +29,10 @@ namespace PA
         [LibraryImport("pa")]
         public static partial int PADataOperatorNotEqual(PAData one, PAData other);
 
-<<<<<<< HEAD
-        public static bool operator ==(PAData one, PAData other) => (PADataOperatorEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator !=(PAData one, PAData other) => (PADataOperatorNotEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-=======
         public override bool Equals(object obj)
         {
             return base.Equals(obj);
         }
->>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
 
     }
 }

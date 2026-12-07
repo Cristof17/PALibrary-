@@ -30,18 +30,7 @@ namespace PA
         [LibraryImport("pa")]
         public static partial int PADeletePair(PAElement pa);
 
-<<<<<<< HEAD
-        [LibraryImport("pa")]
-        public static partial int PAPairOperatorEqual(PAPair one, PAPair other);
-        [LibraryImport("pa")]
-        public static partial int PAPairOperatorNotEqual(PAPair one, PAPair other);
-
-        public static bool operator ==(PAPair one, PAPair other) => (PAPairOperatorEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator !=(PAPair one, PAPair other) => (PAPairOperatorNotEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-
-=======
         public static bool operator ==(PAPair one, PAPair other) => (one._node == other._node) && (one._neigh == other._neigh);
         public static bool operator !=(PAPair one, PAPair other) => (one._node != other._node) || (one._neigh != other._neigh);
->>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
     }
 }
