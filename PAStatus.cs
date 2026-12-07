@@ -4,38 +4,35 @@ using System.Runtime.InteropServices;
 
 namespace PA
 {
+    [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAStatus
     {
-        readonly int Visited { get { return _Visited; } }
+
+        public readonly int Visited => _visited;
 
         internal readonly int _Visited;
 
         [LibraryImport("pa")]
-        internal static partial
-        PAStatus PAStatusPerformConstruct();
+        internal static partial 
+        PAStatus PAAllocateStatus();
 
         [LibraryImport("pa")]
-        internal static partial
-        PAStatus PAStatusPerformInit(PAStatus status, int visited);
+        internal static partial 
+        PAStatus PAInitialiseStatus(PAStatus status, int visited);
 
         [LibraryImport("pa")]
-        internal static partial
-        PAStatus PAStatusPerformCopy(PAStatus from, PAStatus to);
+        internal static partial 
+        PAStatus PACopyStatus(PAStatus from, PAStatus to);
 
         [LibraryImport("pa")]
-        internal static partial PAStatus PAStatusPerformRuin(PAStatus pa);
+        internal static partial 
+        PAStatus PARuinStatus(PAStatus pa);
 
         [LibraryImport("pa")]
-        internal static partial
-        PAStatus PAStatusPerformDelete(PAStatus pa);
+        internal static partial 
+        PAStatus PADeleteStatus(PAStatus pa);
 
-        [LibraryImport("pa")]
-        public static partial int PAStatusOperatorEqual(PAStatus one, PAStatus other);
-
-        [LibraryImport("pa")]
-        public static partial int PAStatusOperatorNotEqual(PAStatus one, PAStatus other);
-
-        public static bool operator ==(PAStatus one, PAStatus other) => (PAStatusOperatorEqual(one, other) == PA.PARESULT_SUCCESS ? true : false);
-        public static bool operator !=(PAStatus one, PAStatus other) => (PAStatusOperatorNotEqual(one, other) == PA.PARESULT_SUCCESS ? true : false);
+        public static bool operator==(PAStatus one, PAStatus other) => one._visited == other._visited;
+        public static bool operator!=(PAStatus one, PAStatus other) => one._visited != other._visited;
     }
 }

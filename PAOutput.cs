@@ -2,6 +2,7 @@
 using BFS;
 namespace PA
 {
+    [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAOutput
     {
         readonly BFSRecord Result { get { return _Result; } }
@@ -9,17 +10,17 @@ namespace PA
         internal readonly BFSRecord _Result;
 
         [LibraryImport("pa")]
-        public static partial PAOutput PAOutputPerformConstruct();
+        public static partial PAOutput PAAllocateOutput();
         [LibraryImport("pa")]
-        public static partial PAOutput PAOutputPerformInit(PAOutput output, BFSRecord record);
+        public static partial PAOutput PAInitialiseOutput(PAOutput output, BFSRecord record);
         [LibraryImport("pa")]
-        public static partial PAOutput PAOutputPerformCopy(PAOutput from, PAOutput to);
+        public static partial PAOutput PACopyOutput(PAOutput from, PAOutput to);
         [LibraryImport("pa")]
-        public static partial void PAOutputPerformRuin(PAOutput pa);
+        public static partial void PARuinOutput(PAOutput pa);
         [LibraryImport("pa")]
-        public static partial void PAOutputPerformDelete(PAOutput pa);
+        public static partial void PADeleteOutput(PAOutput pa);
         [LibraryImport("pa")]
-        public static partial void PAOutputPerformPrint(int result);
+        public static partial void PAPrintOutput(int result);
 
         [LibraryImport("pa")]
         public static partial int PAOutputOperatorEqual(PAOutput one, PAOutput other);

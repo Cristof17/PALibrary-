@@ -1,27 +1,24 @@
 using System.Runtime.InteropServices;
-using PA;
+ using PA;
 
 namespace PA
 {
+	[StructLayout(LayoutKind.Sequential)]
 	public readonly partial struct PATransposeTree
 	{
-		readonly PATree Adj_trans { get { return Adj_trans; } }
+		public readonly PATree Adj_trans => _adj_trans;
 
 		internal readonly PATree _Adj_trans;
 
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformConstruct();
+		internal static partial PATransposeTree PAAllocateTransposeTree();
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformInit(PATransposeTree transposeTree, PATree tree);
+		internal static partial PATransposeTree PAInitialiseTransposeTree(PATransposeTree transposeTree, PATree tree);
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformCopy(PATransposeTree from, PATransposeTree to);
+		internal static partial PATransposeTree PACopyTransposeTree(PATransposeTree from, PATransposeTree to);
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformRuin(PATransposeTree pa);
+		internal static partial PATransposeTree PARuinTransposeTree(PATransposeTree pa);
 		[LibraryImport("pa")]
-		internal static partial PATransposeTree PATransposeTreePerformDelete(PATransposeTree pa);
-		[LibraryImport("pa")]
-		internal static partial PAResult PATransposeTreeOperatorEqual(PATransposeTree one, PATransposeTree other);
-		[LibraryImport("pa")]
-		internal static partial PAResult PATransposeTreeOperatorNotEqual(PATransposeTree one, PATransposeTree other);
+		internal static partial PATransposeTree PADeleteTransposeTree(PATransposeTree pa);
 	}
 }

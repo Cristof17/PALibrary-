@@ -2,73 +2,41 @@
 using System.Runtime.InteropServices;
 namespace PA
 {
+    [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PAList
     {
+<<<<<<< HEAD
         readonly PACount N { get { return _N; } }
 
         readonly UIntPtr Adj { get { return _Adj; } }
+=======
+        public readonly PACount N => _n;
+
+        public readonly PASeries Adj => _adj;
+>>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
 
         internal readonly PACount _N;
 
         internal readonly UIntPtr _Adj;
 
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformConstruct();
+        public static partial PAList PAAllocateList();
         [LibraryImport("pa")]
+<<<<<<< HEAD
         public static partial PAList PAListPerformInit(PAList list, PACount n, in PASeries adj);
+=======
+        public static partial PAList PAInitialiseList(PAList list, PACount n, PASeries adj);
+>>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformCopy(PAList from, PAList to);
+        public static partial PAList PACopyList(PAList from, PAList to);
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformRuin(PAList PA);
+        public static partial PAList PARuinList(PAList PA);
         [LibraryImport("pa")]
-        public static partial PAList PAListPerformDelete(PAList PA);
+        public static partial PAList PADeleteList(PAList PA);
+        [LibraryImport("pa")]
+        public static partial void PAPrintList(PAList List);
 
-        [LibraryImport("pa")]
-        public static partial int PAListOperatorEqual(PAList one, PAList other);
-
-        [LibraryImport("pa")]
-        public static partial int PAListOperatorNotEqual(PAList one, PAList other);
-
-        public unsafe UIntPtr this[PAElement element]
-        {
-            get
-            {
-                UIntPtr aux = _Adj;
-                PANumber number;
-                PACount count;
-                number = PANumber.PANumberPerformConstruct();
-                number = PANumber.PANumberPerformInit(number, 1);
-                count = PACount.PACountPerformConstruct();
-                count = PACount.PACountPerformInit(count, number);
-                void* auxPtr;
-                PASeries* seriesPtr;
-                PASeries series;
-                while (count < _N)
-                {
-                    aux += (uint)Marshal.SizeOf<PASeries>();
-                    auxPtr = aux.ToPointer();
-                    seriesPtr = (PASeries*)aux;
-                    series = *seriesPtr;
-                    UIntPtr adj_node = series[element];
-                    if (adj_node == UIntPtr.Zero)
-                    {
-
-                    }
-                    else
-                    {
-                        return adj_node;
-                    }
-                }
-                // return PA
-                return UIntPtr.Zero;
-                // return PAElement.PAElementPerformConstruct();
-                // return Adj[element];
-            }
-        }
-        [LibraryImport("pa")]
-        public static partial void PAListPerformPrint(PAList List);
-
-        public static bool operator ==(PAList one, PAList other) => (PAListOperatorEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator !=(PAList one, PAList other) => (PAListOperatorNotEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
+        public static bool operator==(PAList one, PAList other) => (one._n == other._n) && (one._adj == other._adj);
+        public static bool operator!=(PAList one, PAList other) => (one._n != other._n) || (one._adj != other._adj);
     }
 }

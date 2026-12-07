@@ -6,16 +6,25 @@ using System.Runtime.InteropServices;
 
 namespace PA
 {
-	public partial struct PATree
+	[StructLayout(LayoutKind.Sequential)]
+	public readonly partial struct PATree
 	{
 
-		readonly PACount N { get { return _n; } }
+		public readonly PACount N => _n;
 
-		readonly PACount M { get { return _m; } }
+		public readonly PACount M => _m;
 
-		readonly PAList Adj { get { return _adj; } }
+		public readonly PAList Adj => _adj;
 
-		readonly PAElement Sursa { get { return _sursa; } }
+		public readonly PAElement Sursa => _sursa;
+
+		public PAElement this[PAElement node]
+        {
+            get
+            {
+                return _adj[node];
+            }
+        }
 
 		internal readonly PACount _n;
 
@@ -26,26 +35,14 @@ namespace PA
 		internal readonly PAElement _sursa;
 
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformConstruct();
+		internal static partial PATree PAAllocateTree();
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformInit(PATree tree, PACount n, PACount m, PAList list, PAElement element);
+		internal static partial PATree PAInitialiseTree(PATree tree, PACount n, PACount m, PAList list, PAElement element);
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformCopy(PATree from, PATree to);
+		internal static partial PATree PACopyTree(PATree from, PATree to);
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformRuin(PATree pa);
+		internal static partial PATree PARuinTree(PATree pa);
 		[LibraryImport("pa")]
-		internal static partial PATree PATreePerformDelete(PATree pa);
-		[LibraryImport("pa")]
-		internal static partial PAResult PATreeOperatorEqual(PATree one, PATree other);
-		[LibraryImport("pa")]
-		internal static partial PAResult PATreeOperatorNotEqual(PATree one, PATree other);
-
-		internal UIntPtr this[PAElement element]
-		{
-			get
-			{
-				return Adj[element];
-			}
-		}
+		internal static partial PATree PADeleteTree(PATree pa);
 	}
 }

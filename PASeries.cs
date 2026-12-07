@@ -3,21 +3,20 @@
 using System;
 namespace PA
 {
+    [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PASeries
     {
+<<<<<<< HEAD
 
         internal readonly PACount _m;
         internal readonly UIntPtr _adj;
         readonly PACount M => _m;
         readonly UIntPtr Adj => _adj;
+=======
+        public readonly PACount M => _m;
+>>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
 
-        // public readonly unsafe PAElement* Adj;
-        // {
-        //     // get
-        //     // {
-        //     //     return ref _adj;  
-        //     // } 
-        // }
+        public readonly unsafe PAElement* Adj => _adj;
 
         public UIntPtr this[PAElement node]
         {
@@ -77,35 +76,21 @@ namespace PA
         // internal unsafe readonly PAElement* _adj;
 
         [LibraryImport("pa")]
-        public static partial PASeries PASeriesPerformConstruct();
+        public static partial PASeries PAAllocateSeries();
         [LibraryImport("pa")]
-        public static partial PAElement PASeriesGetWithNumber(PASeries series, PANumber element);
 
+        public static unsafe partial PASeries PAInitialiseSeries(PASeries series, PACount m, PAElement* adj);
         [LibraryImport("pa")]
-        public static partial PAElement PASeriesGetWithData(PASeries series, PAData data);
+        public static partial PASeries PACopySeriesPASeries from, PASeries to);
+        [LibraryImport("pa")]
+        public static partial void PAPrintSeries(PASeries series);
+        [LibraryImport("pa")]
+        public static partial PASeries PARuinSeries(PASeries pa);
+        [LibraryImport("pa")]
+        public static partial PASeries PADeleteSeries(PASeries pa);
 
-        [LibraryImport("pa")]
-        public static unsafe partial PASeries PASeriesPerformInit(PASeries series, PACount m, PAElement* adj);
-
-        [LibraryImport("pa")]
-        public static partial PASeries PASeriesPerformCopy(PASeries from, PASeries to);
-        [LibraryImport("pa")]
-        public static partial void PASeriesPerformPrint(PASeries series);
-        [LibraryImport("pa")]
-        public static partial PASeries PASeriesPerformRuin(PASeries pa);
-        [LibraryImport("pa")]
-        public static partial PASeries PASeriesPerformDelete(PASeries pa);
-
-        [LibraryImport("pa")]
-        public static partial int PASeriesOperatorEqual(PASeries one, PASeries other);
-
-        [LibraryImport("pa")]
-        public static partial int PASeriesOperatorNotEqual(PASeries one, PASeries other);
-
-
-        public static bool operator ==(PASeries one, PASeries other) => (PASeriesOperatorEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator !=(PASeries one, PASeries other) => (PASeriesOperatorNotEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-
+        public static unsafe bool operator ==(PASeries one, PASeries other) => (one._m == other._m) && ((*one._adj) == (*other._adj));
+        public static unsafe bool operator !=(PASeries one, PASeries other) => (one._m != other._m) || ((*one._adj) != (*other._adj));
     }
 }
 // }

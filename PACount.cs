@@ -1,15 +1,18 @@
 ﻿using System;
 // using System.Data.Common;
 using System.Runtime.InteropServices;
+<<<<<<< HEAD
+=======
+using PA;
+>>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
 
 namespace PA
 {
+    [StructLayout(LayoutKind.Sequential)]
     public readonly partial struct PACount
     {
 
-        readonly PANumber Value { get { return _Value; }}
-
-        internal readonly PANumber _Value;
+        public readonly PANumber Value => _value;
 
 
         [LibraryImport("pa")]
@@ -22,6 +25,7 @@ namespace PA
         public static partial PACount PARuinCount(PACount pa);
         [LibraryImport("pa")]
         public static partial PACount PADeleteCount(PACount pa);
+<<<<<<< HEAD
         [LibraryImport("pa")]
         public static partial int PACountIsLessThan(PACount one, PACount other);
         [LibraryImport("pa")]
@@ -40,5 +44,13 @@ namespace PA
         public static implicit operator int(PACount count) => (int) count.Value;
         public static implicit operator uint(PACount count) => (uint) count.Value;
      
+=======
+
+        public static bool operator <(PACount a, PACount b) => a._value < b._value;
+        public static bool operator >(PACount a, PACount b) => a._value > b._value;
+        public static implicit operator int(PACount count) => (int)count._value;
+        public static bool operator ==(PACount from, PACount to) => from._value == to._value;
+        public static bool operator !=(PACount from, PACount to) => from._value != to._value;
+>>>>>>> bbb400faf64c88c31b6dfc007ed4e0072a808891
     }
 }
