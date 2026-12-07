@@ -11,7 +11,7 @@ namespace PA
 
         public readonly PANumber Value => _value;
 
-
+        internal readonly PANumber _value;
         [LibraryImport("pa")]
         public static partial PACount PAAllocateCount();
         [LibraryImport("pa")]
@@ -23,10 +23,10 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PACount PADeleteCount(PACount pa);
 
-        public static bool operator <(PACount a, PACount b) => a._value < b._value;
-        public static bool operator >(PACount a, PACount b) => a._value > b._value;
-        public static implicit operator int(PACount count) => (int)count._value;
-        public static bool operator ==(PACount from, PACount to) => from._value == to._value;
-        public static bool operator !=(PACount from, PACount to) => from._value != to._value;
+        public static bool operator <(PACount a, PACount b) => a.Value < b.Value;
+        public static bool operator >(PACount a, PACount b) => a.Value > b.Value;
+        public static implicit operator int(PACount count) => (int)count.Value;
+        public static bool operator ==(PACount from, PACount to) => from.Value == to.Value;
+        public static bool operator !=(PACount from, PACount to) => from.Value != to.Value;
     }
 }

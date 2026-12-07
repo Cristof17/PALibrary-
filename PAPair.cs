@@ -15,9 +15,9 @@ namespace PA
         public readonly PAElement Neigh => _neigh;
 
 
-        public readonly PAElement _Node;
+        public readonly PAElement _node;
 
-        public readonly PAElement _Neigh;
+        public readonly PAElement _neigh;
 
         [LibraryImport("pa")]
         public static partial PAPair PACopyPair(PAPair from, PAPair to);

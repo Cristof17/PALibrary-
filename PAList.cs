@@ -7,11 +7,11 @@ namespace PA
     {
         public readonly PACount N => _n;
 
-        public readonly PASeries Adj => _adj;
+        public readonly UIntPtr Adj => _adj;
 
-        internal readonly PACount _N;
+        internal readonly PACount _n;
 
-        internal readonly UIntPtr _Adj;
+        internal readonly UIntPtr _adj;
 
         [LibraryImport("pa")]
         public static partial PAList PAAllocateList();

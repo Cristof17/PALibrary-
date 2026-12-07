@@ -10,7 +10,7 @@ namespace PA
 
         public readonly PANumber Value => _value;
 
-        internal readonly PANumber _Value;
+        internal readonly PANumber _value;
 
         [LibraryImport("pa")]
         public static partial PAResource PAAllocateResource();

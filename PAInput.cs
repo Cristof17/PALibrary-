@@ -18,10 +18,9 @@ namespace PA
         
         internal readonly PACount _n;
 
-        internal readonly PACount _N;
-        internal readonly PACount _M;
-        internal readonly PAList _Adj;
-        internal readonly PAElement _Sursa;
+        internal readonly PACount _m;
+        internal readonly PAList _adj;
+        internal readonly PAElement _sursa;
 
         [LibraryImport("pa")]
         public static partial PAInput PAAllocateInput();

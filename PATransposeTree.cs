@@ -8,7 +8,7 @@ namespace PA
 	{
 		public readonly PATree Adj_trans => _adj_trans;
 
-		internal readonly PATree _Adj_trans;
+		internal readonly PATree _adj_trans;
 
 		[LibraryImport("pa")]
 		internal static partial PATransposeTree PAAllocateTransposeTree();

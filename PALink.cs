@@ -7,9 +7,9 @@ namespace PA
 	[StructLayout(LayoutKind.Sequential)]
 	public readonly partial struct PALink
 	{
-		public readonly PAPair Pair => _p;
+		public readonly PAPair Pair => _pair;
 
-		internal readonly PAPair _Pair;
+		internal readonly PAPair _pair;
 
 		[LibraryImport("pa")]
 		public static partial PALink PAAllocateLink();

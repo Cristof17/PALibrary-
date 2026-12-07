@@ -10,7 +10,7 @@ namespace PA
 
         public readonly int Visited => _visited;
 
-        internal readonly int _Visited;
+        internal readonly int _visited;
 
         [LibraryImport("pa")]
         internal static partial 

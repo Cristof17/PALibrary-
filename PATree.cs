@@ -18,11 +18,14 @@ namespace PA
 
 		public readonly PAElement Sursa => _sursa;
 
-		public PAElement this[PAElement node]
+		public UIntPtr this[PAElement node]
         {
+			
             get
             {
-                return _adj[node];
+				UIntPtr list = UIntPtr.Zero;
+				return list;
+                // return _adj[node];
             }
         }
 

@@ -51,7 +51,7 @@ namespace PA
         [LibraryImport("pa")]
         public static partial void PAResetElement(PAElement element);
 
-        public static unsafe bool operator==(PAElement one, PAElement other) => (one._index == other._index) && ((*one._next) == (*other._next)) && (one._status == other._status);
-        public static unsafe bool operator!=(PAElement one, PAElement other) => (one._index != other._index) || ((*one._next) != (*other._next)) || (one._status != other._status);
+        public static unsafe bool operator==(PAElement one, PAElement other) => (one.Index == other.Index) && ((one.Data) == (other.Data)) && (one.Status == other.Status);
+        public static unsafe bool operator!=(PAElement one, PAElement other) => (one._index != other._index) || ((*one.Data) != (*other.Data)) || (one._status != other._status);
     }
 }

@@ -20,13 +20,20 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PANumber PARuinNumber(PANumber pa);
         [LibraryImport("pa")]
-
         public static partial PANumber PADeleteNumber(PANumber pa);
 
-        public static bool operator ==(PANumber one, PANumber other) => (PANumberOperatorEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator !=(PANumber one, PANumber other) => (PANumberOperatorNotEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator <(PANumber one, PANumber other) => (PANumberOperatorLess(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator >(PANumber one, PANumber other) => (PANumberOperatorGreater(one, other) == PA.PARESULT_SUCCESS) ? true : false;
+        [LibraryImport("pa")]
+        public static partial int PANumberIsEqualTo(PANumber one, PANumber other);
+        [LibraryImport("pa")]
+        public static partial int PANumberIsNotEqualTo(PANumber one, PANumber other);
+        [LibraryImport("pa")]
+        public static partial int PANumberIsLessThan(PANumber one, PANumber other);
+        [LibraryImport("pa")]
+        public static partial int PANumberIsGreaterThan(PANumber one, PANumber other);
+        public static bool operator ==(PANumber one, PANumber other) => (PANumberIsEqualTo(one, other) == PA.PARESULT_SUCCESS) ? true : false;
+        public static bool operator !=(PANumber one, PANumber other) => (PANumberIsNotEqualTo(one, other) == PA.PARESULT_SUCCESS) ? true : false;
+        public static bool operator <(PANumber one, PANumber other) => (PANumberIsLessThan(one, other) == PA.PARESULT_SUCCESS) ? true : false;
+        public static bool operator >(PANumber one, PANumber other) => (PANumberIsGreaterThan(one, other) == PA.PARESULT_SUCCESS) ? true : false;
         public static implicit operator int(PANumber number) => (int)number.Value;
         public static implicit operator uint(PANumber number) => (uint)number.Value;
     }
