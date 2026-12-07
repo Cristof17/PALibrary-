@@ -77,7 +77,7 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PASeries PAInitialiseSeries(PASeries series, PACount m, UIntPtr adj);
         [LibraryImport("pa")]
-        public static partial PASeries PACopySeriesPASeries from, PASeries to);
+        public static partial PASeries PACopySeries(PASeries from, PASeries to);
         [LibraryImport("pa")]
         public static partial void PAPrintSeries(PASeries series);
         [LibraryImport("pa")]
