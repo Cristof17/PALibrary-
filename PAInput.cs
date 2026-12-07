@@ -30,7 +30,7 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PAInput PACopyInput(PAInput from, PAInput to);
         [LibraryImport("pa")]
-        public static partial void PARuinInput(PAInput pa);
+        public static partial PAInput PARuinInput(PAInput pa);
         [LibraryImport("pa")]
         public static partial PAInput PADeleteInput(PAInput pa);
 

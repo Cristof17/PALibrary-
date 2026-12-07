@@ -19,9 +19,9 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PAResource PACopyResource(PAResource from, PAResource to);
         [LibraryImport("pa")]
-        public static partial int PARuinResource(PAResource pa);
+        public static partial PAResource PARuinResource(PAResource pa);
         [LibraryImport("pa")]
-        internal static partial int PADeleteResource(PAResource pa);
+        internal static partial PAResource PADeleteResource(PAResource pa);
 
         public static bool operator ==(PAResource one, PAResource other) => one._value == other._value;
         public static bool operator !=(PAResource one, PAResource other) => one._value != other._value;

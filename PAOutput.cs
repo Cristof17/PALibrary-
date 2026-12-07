@@ -16,9 +16,9 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PAOutput PACopyOutput(PAOutput from, PAOutput to);
         [LibraryImport("pa")]
-        public static partial void PARuinOutput(PAOutput pa);
+        public static partial PAOutput PARuinOutput(PAOutput pa);
         [LibraryImport("pa")]
-        public static partial void PADeleteOutput(PAOutput pa);
+        public static partial PAOutput PADeleteOutput(PAOutput pa);
         [LibraryImport("pa")]
         public static partial void PAPrintOutput(int result);
 

@@ -26,9 +26,9 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PAPair PAInitialisePair(PAPair pair, PAElement node, PAElement neigh);
         [LibraryImport("pa")]
-        public static partial int PARuinPair(PAPair pa);
+        public static partial PAPair PARuinPair(PAPair pa);
         [LibraryImport("pa")]
-        public static partial int PADeletePair(PAElement pa);
+        public static partial PAPair PADeletePair(PAElement pa);
 
         public static bool operator ==(PAPair one, PAPair other) => (one._node == other._node) && (one._neigh == other._neigh);
         public static bool operator !=(PAPair one, PAPair other) => (one._node != other._node) || (one._neigh != other._neigh);
