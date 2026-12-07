@@ -18,6 +18,9 @@ namespace PA
         {
             get
             {
+                return UIntPtr.Zero;
+            }
+        }
                 // UIntPtr start = _adj;
                 // PANumber number;
                 // number = PANumber.PANumberPerformConstruct();
@@ -40,7 +43,7 @@ namespace PA
                 //         return _adj;
                 //     }
                 // }
-                return UIntPtr.Zero;
+                
                 // int iteration = 1;
                 // PAElement* curr;
                 // curr = _adj;
@@ -66,8 +69,6 @@ namespace PA
                 // return element;
                 // return _array[node];
                 //get element at position node
-            }
-        }
 
         // internal unsafe readonly PAElement* _adj;
 
