@@ -13,30 +13,30 @@ namespace PA
 
 
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformConstruct();
+        public static partial PACount PAAllocateCount();
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformInit(PACount count, PANumber number);
+        public static partial PACount PAInitialiseCount(PACount count, PANumber number);
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformCopy(PACount from, PACount to);
+        public static partial PACount PACopyCount(PACount from, PACount to);
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformRuin(PACount pa);
+        public static partial PACount PARuinCount(PACount pa);
         [LibraryImport("pa")]
-        public static partial PACount PACountPerformDelete(PACount pa);
+        public static partial PACount PADeleteCount(PACount pa);
         [LibraryImport("pa")]
-        public static partial int PACountOperatorLess(PACount one, PACount other);
+        public static partial int PACountIsLessThan(PACount one, PACount other);
         [LibraryImport("pa")]
-        public static partial int PACountOperatorMore(PACount one, PACount other);
+        public static partial int PACountIsGreaterThan(PACount one, PACount other);
         
         [LibraryImport("pa")]
-        public static partial int PACountOperatorEqual(PACount one, PACount other);
+        public static partial int PACountIsEqualTo(PACount one, PACount other);
 
         [LibraryImport("pa")]
-        public static partial int PACountOperatorNotEqual(PACount one, PACount other);
+        public static partial int PACountIsNotEqualTo(PACount one, PACount other);
 
-        public static bool operator ==(PACount one, PACount other) => (PACountOperatorEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator !=(PACount one, PACount other) => (PACountOperatorNotEqual(one, other) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator <(PACount a, PACount b) => (PACountOperatorLess(a, b) == PA.PARESULT_SUCCESS) ? true : false;
-        public static bool operator >(PACount a, PACount b) => (PACountOperatorMore(a, b) == PA.PARESULT_SUCCESS) ? true : false;
+        public static bool operator ==(PACount one, PACount other) => (PACountIsEqualTo(one, other) == PA.PARESULT_SUCCESS) ? true : false;
+        public static bool operator !=(PACount one, PACount other) => (PACountIsNotEqualTo(one, other) == PA.PARESULT_SUCCESS) ? true : false;
+        public static bool operator <(PACount a, PACount b) => (PACountIsLessThan(a, b) == PA.PARESULT_SUCCESS) ? true : false;
+        public static bool operator >(PACount a, PACount b) => (PACountIsGreaterThan(a, b) == PA.PARESULT_SUCCESS) ? true : false;
         public static implicit operator int(PACount count) => (int) count.Value;
         public static implicit operator uint(PACount count) => (uint) count.Value;
      
