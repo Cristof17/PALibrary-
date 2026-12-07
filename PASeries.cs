@@ -74,7 +74,6 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PASeries PAAllocateSeries();
         [LibraryImport("pa")]
-
         public static partial PASeries PAInitialiseSeries(PASeries series, PACount m, UIntPtr adj);
         [LibraryImport("pa")]
         public static partial PASeries PACopySeriesPASeries from, PASeries to);
@@ -85,8 +84,8 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PASeries PADeleteSeries(PASeries pa);
 
-        public static unsafe bool operator ==(PASeries one, PASeries other) => (one._m == other._m) && ((one._adj) == (other._adj));
-        public static unsafe bool operator !=(PASeries one, PASeries other) => (one._m != other._m) || ((one._adj) != (other._adj));
+        public static bool operator ==(PASeries one, PASeries other) => (one._m == other._m) && ((one._adj) == (other._adj));
+        public static bool operator !=(PASeries one, PASeries other) => (one._m != other._m) || ((one._adj) != (other._adj));
     }
 }
 // }

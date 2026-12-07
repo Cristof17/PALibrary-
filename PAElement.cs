@@ -10,7 +10,7 @@ namespace PA
     {
         public readonly PAData Data => _data;
 
-        public readonly PAStatus Status => _status
+        public readonly PAStatus Status => _status;
 
         public readonly PANumber Index => _index;
 
@@ -52,6 +52,6 @@ namespace PA
         public static partial void PAResetElement(PAElement element);
 
         public static unsafe bool operator==(PAElement one, PAElement other) => (one.Index == other.Index) && ((one.Data) == (other.Data)) && (one.Status == other.Status);
-        public static unsafe bool operator!=(PAElement one, PAElement other) => (one._index != other._index) || ((*one.Data) != (*other.Data)) || (one._status != other._status);
+        public static unsafe bool operator!=(PAElement one, PAElement other) => (one._index != other._index) || ((one.Data) != (other.Data)) || (one._status != other._status);
     }
 }

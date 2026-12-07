@@ -22,7 +22,7 @@ namespace PA
 		[LibraryImport("pa")]
 		public static partial PALink PADeleteLink(PALink pa);
 
-		public static bool operator ==(PALink one, PALink other) => one._p == other._p;
-		public static bool operator !=(PALink one, PALink other) => one._p != other._p;
+		public static bool operator ==(PALink one, PALink other) => one.Pair == other.Pair;
+		public static bool operator !=(PALink one, PALink other) => one.Pair != other.Pair;
 	}
 }

@@ -16,7 +16,7 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PAList PAAllocateList();
         [LibraryImport("pa")]
-        public static partial PAList PAInitialiseList(PAList list, PACount n, PASeries adj);
+        public static partial PAList PAInitialiseList(PAList list, PACount n, UIntPtr adj);
         [LibraryImport("pa")]
         public static partial PAList PACopyList(PAList from, PAList to);
         [LibraryImport("pa")]

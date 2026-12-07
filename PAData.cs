@@ -1,5 +1,7 @@
 
 
+using System.Data;
+using System.Numerics;
 using System.Runtime.InteropServices;
 using PA;
 
@@ -25,14 +27,11 @@ namespace PA
         public static partial PAData PADeleteData(PAData pa);
 
         [LibraryImport("pa")]
-        public static partial int PADataOperatorEqual(PAData one, PAData other);
+        public static partial int PADataIsEqualTo(PAData one, PAData other);
         [LibraryImport("pa")]
-        public static partial int PADataOperatorNotEqual(PAData one, PAData other);
+        public static partial int PADataIsNotEqualTo(PAData one, PAData other);
 
-        public override bool Equals(object obj)
-        {
-            return base.Equals(obj);
-        }
-
+        public static bool operator==(PAData one, PAData other) => one.Resource == other.Resource;
+        public static bool operator!=(PAData one, PAData other) => one.Resource != other.Resource;
     }
 }
