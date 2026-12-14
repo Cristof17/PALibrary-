@@ -25,6 +25,8 @@ namespace PA
         public static partial PAList PADeleteList(PAList PA);
         [LibraryImport("pa")]
         public static partial void PAPrintList(PAList List);
+        [LibraryImport("pa")]
+        public static partial UIntPtr PAGetFromListWithNumber(PAList list, PANumber number);
 
         public static bool operator==(PAList one, PAList other) => (one._n == other._n) && (one._adj == other._adj);
         public static bool operator!=(PAList one, PAList other) => (one._n != other._n) || (one._adj != other._adj);
