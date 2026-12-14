@@ -85,6 +85,9 @@ namespace PA
         [LibraryImport("pa")]
         public static partial PASeries PADeleteSeries(PASeries pa);
 
+        [LibraryImport("pa")]
+        public static partial PASeries PAElementAtPosition(struct PASeries, struct PANumber);
+
         public static bool operator ==(PASeries one, PASeries other) => (one._m == other._m) && ((one._adj) == (other._adj));
         public static bool operator !=(PASeries one, PASeries other) => (one._m != other._m) || ((one._adj) != (other._adj));
     }
