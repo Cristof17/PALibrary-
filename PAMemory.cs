@@ -9,13 +9,17 @@ namespace PA
         // internal 
         internal UIntPtr _address;
 
+        internal UIntPtr _size;
+
         public readonly UIntPtr address => _address;
+
+        public readonly UIntPtr size => _size;
 
         [LibraryImport("pa")]
         public static partial PAMemory PAAllocateMemory();
 
         [LibraryImport("pa")]
-        public static partial PAMemory PAInitialiseMemory(PAMemory PA, UIntPtr address);
+        public static partial PAMemory PAInitialiseMemory(PAMemory PA, UIntPtr address, UIntPtr _size);
 
         [LibraryImport("pa")]
         // static partial PAMemory PADeleteMe
@@ -27,5 +31,7 @@ namespace PA
         // static partial MA
         public static partial PAMemory PARuinMemory(PAMemory PA);
         
+        [LibraryImport("pa")]
+        public static partial PAMemory PACopyMemory(PAMemory from, PAMemory to);
     }
 }
